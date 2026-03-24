@@ -21,9 +21,8 @@ def runner() -> CliRunner:
 @pytest.fixture
 def creds_file(tmp_path: Path) -> Generator[Path, None, None]:
     creds = {
-        "client_id": "test-client-id",
-        "client_secret": "test-client-secret",
-        "api_host": "api.domo.com",
+        "base_url": "https://test.domo.com/api/",
+        "developer_token": "test-developer-token",
     }
     creds_path = tmp_path / "credentials.yaml"
     with open(creds_path, "w") as f:

@@ -16,9 +16,8 @@ Create a YAML file with your Domo API credentials:
 
 ```yaml
 # ~/.domo/credentials.yaml
-client_id: your-client-id
-client_secret: your-client-secret
-api_host: api.domo.com  # optional, defaults to api.domo.com
+base_url: https://your-instance.domo.com/api/
+developer_token: your-developer-token
 ```
 
 Set the environment variable:

@@ -11,15 +11,14 @@ class DomoCredentialsError(Exception):
 
 def load_credentials() -> dict:
     """Load Domo credentials from YAML file specified in DOMO_API_CREDENTIALS env var.
-    
+
     Expected YAML format:
-        client_id: your-client-id
-        client_secret: your-client-secret
-        api_host: api.domo.com  # optional, defaults to api.domo.com
-    
+        base_url: https://your-instance.domo.com/api/
+        developer_token: your-developer-token
+
     Returns:
-        dict with client_id, client_secret, api_host keys
-    
+        dict with base_url, developer_token keys
+
     Raises:
         DomoCredentialsError: if env var not set or file not found/invalid
     """
@@ -48,14 +47,16 @@ def load_credentials() -> dict:
     if not creds:
         raise DomoCredentialsError("Credentials file is empty")
 
-    required = ["client_id", "client_secret"]
+    required = ["developer_token"]
     missing = [key for key in required if not creds.get(key)]
 
     if missing:
         raise DomoCredentialsError(f"Missing required fields: {', '.join(missing)}")
 
+    if not creds.get("base_url"):
+        raise DomoCredentialsError("Missing required field: base_url")
+
     return {
-        "client_id": creds["client_id"],
-        "client_secret": creds["client_secret"],
-        "api_host": creds.get("api_host", "api.domo.com"),
+        "base_url": creds["base_url"],
+        "developer_token": creds["developer_token"],
     }
