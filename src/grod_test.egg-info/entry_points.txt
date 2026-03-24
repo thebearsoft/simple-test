@@ -1,0 +1,2 @@
+[console_scripts]
+grod-test = grod.cli:app

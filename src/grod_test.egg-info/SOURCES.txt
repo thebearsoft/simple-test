@@ -1,0 +1,13 @@
+pyproject.toml
+src/grod/__init__.py
+src/grod/__main__.py
+src/grod/cli.py
+src/grod/client.py
+src/grod/config.py
+src/grod_test.egg-info/PKG-INFO
+src/grod_test.egg-info/SOURCES.txt
+src/grod_test.egg-info/dependency_links.txt
+src/grod_test.egg-info/entry_points.txt
+src/grod_test.egg-info/requires.txt
+src/grod_test.egg-info/top_level.txt
+tests/test_cli.py
